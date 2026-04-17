@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const statsController = require('../controllers/statsController');
+const { verifyApiKey } = require('../middleware/auth');
+
+router.use(verifyApiKey);
+
+router.get('/', statsController.getDashboardStats);
+
+module.exports = router;

@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const doctorController = require('../controllers/doctorController');
+const { verifyApiKey } = require('../middleware/auth');
+
+router.use(verifyApiKey);
+
+router.get('/', doctorController.getAllDoctors);
+router.post('/', doctorController.createDoctor);
+router.put('/:id', doctorController.updateDoctor);
+router.delete('/:id', doctorController.deleteDoctor);
+
+module.exports = router;
